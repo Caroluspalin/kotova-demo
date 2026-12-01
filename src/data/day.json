@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-01",
+  "cleaners": [
+    { "id": "c1", "name": "Aino Laine",   "homeArea": "Kallio",      "allergies": [] },
+    { "id": "c2", "name": "Mikko Salo",   "homeArea": "Kallio",      "allergies": ["cat"] },
+    { "id": "c3", "name": "Sara Niemi",   "homeArea": "Töölö",       "allergies": [] },
+    { "id": "c4", "name": "Jari Koski",   "homeArea": "Töölö",       "allergies": ["dog"] },
+    { "id": "c5", "name": "Leena Heino",  "homeArea": "Herttoniemi", "allergies": [] },
+    { "id": "c6", "name": "Pekka Ranta",  "homeArea": "Vuosaari",    "allergies": [] }
+  ],
+  "clients": [
+    { "id": "k01", "name": "Mäkelä",    "area": "Kallio",      "pets": [],      "keyRequired": true,  "keyHolderIds": ["c1", "c2"], "previousCleanerIds": ["c1", "c2"] },
+    { "id": "k02", "name": "Lindqvist", "area": "Töölö",       "pets": ["dog"], "keyRequired": true,  "keyHolderIds": ["c1"],       "previousCleanerIds": ["c1", "c4"] },
+    { "id": "k03", "name": "Huttunen",  "area": "Herttoniemi", "pets": [],      "keyRequired": false, "keyHolderIds": [],           "previousCleanerIds": ["c1", "c6"] },
+    { "id": "k04", "name": "Rautio",    "area": "Kallio",      "pets": ["cat"], "keyRequired": false, "keyHolderIds": [],           "previousCleanerIds": ["c1"] },
+
+    { "id": "k05", "name": "Peltola",   "area": "Kallio",      "pets": [],      "keyRequired": true,  "keyHolderIds": ["c2"],       "previousCleanerIds": ["c2"] },
+    { "id": "k06", "name": "Kivelä",    "area": "Kallio",      "pets": ["dog"], "keyRequired": false, "keyHolderIds": [],           "previousCleanerIds": ["c2", "c1"] },
+
+    { "id": "k07", "name": "Ahonen",    "area": "Töölö",       "pets": [],      "keyRequired": true,  "keyHolderIds": ["c3", "c4"], "previousCleanerIds": ["c3", "c4"] },
+    { "id": "k08", "name": "Sjöberg",   "area": "Töölö",       "pets": ["cat"], "keyRequired": false, "keyHolderIds": [],           "previousCleanerIds": ["c3"] },
+    { "id": "k09", "name": "Halme",     "area": "Töölö",       "pets": [],      "keyRequired": true,  "keyHolderIds": ["c3"],       "previousCleanerIds": ["c3"] },
+
+    { "id": "k10", "name": "Vainio",    "area": "Töölö",       "pets": [],      "keyRequired": false, "keyHolderIds": [],           "previousCleanerIds": ["c4"] },
+    { "id": "k11", "name": "Lehtola",   "area": "Töölö",       "pets": ["cat"], "keyRequired": true,  "keyHolderIds": ["c4", "c3"], "previousCleanerIds": ["c4", "c3"] },
+    { "id": "k12", "name": "Saarela",   "area": "Töölö",       "pets": [],      "keyRequired": false, "keyHolderIds": [],           "previousCleanerIds": ["c4"] },
+
+    { "id": "k13", "name": "Ojanen",    "area": "Herttoniemi", "pets": ["dog"], "keyRequired": true,  "keyHolderIds": ["c5"],       "previousCleanerIds": ["c5", "c6"] },
+    { "id": "k14", "name": "Nurmela",   "area": "Herttoniemi", "pets": [],      "keyRequired": false, "keyHolderIds": [],           "previousCleanerIds": ["c5"] },
+
+    { "id": "k15", "name": "Hakala",    "area": "Vuosaari",    "pets": [],      "keyRequired": true,  "keyHolderIds": ["c6"],       "previousCleanerIds": ["c6"] },
+    { "id": "k16", "name": "Kantola",   "area": "Vuosaari",    "pets": ["cat"], "keyRequired": false, "keyHolderIds": [],           "previousCleanerIds": ["c6", "c5"] },
+    { "id": "k17", "name": "Leinonen",  "area": "Vuosaari",    "pets": [],      "keyRequired": true,  "keyHolderIds": ["c6", "c5"], "previousCleanerIds": ["c6"] }
+  ],
+  "visits": [
+    { "id": "v01", "clientId": "k01", "cleanerId": "c1", "start": "08:00", "durationMin": 90 },
+    { "id": "v02", "clientId": "k02", "cleanerId": "c1", "start": "10:00", "durationMin": 120 },
+    { "id": "v03", "clientId": "k03", "cleanerId": "c1", "start": "12:30", "durationMin": 90 },
+    { "id": "v04", "clientId": "k04", "cleanerId": "c1", "start": "14:30", "durationMin": 90 },
+
+    { "id": "v05", "clientId": "k05", "cleanerId": "c2", "start": "10:00", "durationMin": 120 },
+    { "id": "v06", "clientId": "k06", "cleanerId": "c2", "start": "12:30", "durationMin": 90 },
+
+    { "id": "v07", "clientId": "k07", "cleanerId": "c3", "start": "08:00", "durationMin": 90 },
+    { "id": "v08", "clientId": "k08", "cleanerId": "c3", "start": "12:30", "durationMin": 90 },
+    { "id": "v09", "clientId": "k09", "cleanerId": "c3", "start": "14:30", "durationMin": 90 },
+
+    { "id": "v10", "clientId": "k10", "cleanerId": "c4", "start": "08:00", "durationMin": 90 },
+    { "id": "v11", "clientId": "k11", "cleanerId": "c4", "start": "12:30", "durationMin": 90 },
+    { "id": "v12", "clientId": "k12", "cleanerId": "c4", "start": "14:30", "durationMin": 90 },
+
+    { "id": "v13", "clientId": "k13", "cleanerId": "c5", "start": "10:00", "durationMin": 120 },
+    { "id": "v14", "clientId": "k14", "cleanerId": "c5", "start": "14:30", "durationMin": 90 },
+
+    { "id": "v15", "clientId": "k15", "cleanerId": "c6", "start": "08:00", "durationMin": 120 },
+    { "id": "v16", "clientId": "k16", "cleanerId": "c6", "start": "10:30", "durationMin": 90 },
+    { "id": "v17", "clientId": "k17", "cleanerId": "c6", "start": "14:30", "durationMin": 90 }
+  ]
+}
