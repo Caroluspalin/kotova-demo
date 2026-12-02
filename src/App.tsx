@@ -1,122 +1,90 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+// Sovelluksen tila ja päänäkymä. Kaikki tila on tässä tiedostossa:
+//  - absentId: kuka on sairaana (tai null)
+//  - assignments: mille käynnille on valittu kuka sijainen
+// Muut komponentit vain näyttävät tietoa ja kutsuvat näitä funktioita.
 
-function App() {
-  const [count, setCount] = useState(0)
+import { useState } from "react";
+import { dayData } from "./data";
+import type { DayData } from "./types";
+import { DaySchedule } from "./components/DaySchedule";
+import { UnassignedVisit } from "./components/UnassignedVisit";
+import { formatDate } from "./messages";
+import { toMinutes } from "./scoring";
+
+export default function App() {
+  const [absentId, setAbsentId] = useState<string | null>(null);
+  const [assignments, setAssignments] = useState<Record<string, string>>({});
+
+  // Päivän tilanne valintojen jälkeen: sijaisen saanut käynti siirtyy sijaiselle.
+  // Näin pisteytys näkee, että sijainen on nyt varattu sillä ajalla.
+  const current: DayData = {
+    ...dayData,
+    visits: dayData.visits.map((v) =>
+      assignments[v.id] ? { ...v, cleanerId: assignments[v.id] } : v,
+    ),
+  };
+
+  // Sairastuneen alkuperäiset käynnit = "Ilman tekijää" -lista.
+  const absentVisits = dayData.visits
+    .filter((v) => v.cleanerId === absentId)
+    .sort((a, b) => toMinutes(a.start) - toMinutes(b.start));
+  const open = absentVisits.filter((v) => !assignments[v.id]).length;
+
+  function choose(visitId: string, cleanerId: string | null) {
+    setAssignments((prev) => {
+      const next = { ...prev };
+      if (cleanerId) next[visitId] = cleanerId;
+      else delete next[visitId];
+      return next;
+    });
+  }
+
+  function reset() {
+    setAbsentId(null);
+    setAssignments({});
+  }
+
+  const absentName = dayData.cleaners.find((c) => c.id === absentId)?.name;
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <main>
+      <header>
+        <h1>Aamun sairastumiset</h1>
+        <p className="muted">
+          Päivä {formatDate(dayData.date)} · Kuvitteellinen esimerkkidata
+        </p>
+      </header>
 
-      <div className="ticks"></div>
+      <DaySchedule
+        data={current}
+        absentId={absentId}
+        substituteVisitIds={Object.keys(assignments)}
+        onMarkAbsent={setAbsentId}
+      />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      {absentId ? (
+        <section>
+          <div className="row">
+            <h2>
+              Ilman tekijää: {absentName} <span className="muted">({open}/{absentVisits.length} avoinna)</span>
+            </h2>
+            <button className="link" onClick={reset}>Aloita alusta</button>
+          </div>
+          {absentVisits.map((v) => (
+            <UnassignedVisit
+              key={v.id}
+              // Pisteytykselle annetaan alkuperäinen käynti, mutta päivän tilanne valintojen jälkeen.
+              visit={v}
+              data={current}
+              absentId={absentId}
+              chosenId={assignments[v.id] ?? null}
+              onChoose={(cleanerId) => choose(v.id, cleanerId)}
+            />
+          ))}
+        </section>
+      ) : (
+        <p className="hint">Merkitse siivooja sairastuneeksi, niin hänen käyntinsä siirtyvät tänne ja saat sijaisehdotukset.</p>
+      )}
+    </main>
+  );
 }
-
-export default App
