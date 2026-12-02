@@ -2,7 +2,7 @@
 
 Minidemo siivousyrityksen päivittäiseen työnjohtoon. Kun siivooja ilmoittaa aamulla sairastuneensa, demo näyttää hänen päivän käyntinsä, ehdottaa jokaiselle käynnille sijaiset paremmuusjärjestyksessä perusteluineen ja tekee valmiin viestiluonnoksen asiakkaalle.
 
-**Demo:** [lisää Vercel-linkki tähän]
+**Demo:** https://kotova-demo-gamma.vercel.app
 
 Kaikki tiedot ovat kuvitteellisia. Demossa ei ole kirjautumista, tietokantaa eikä yhteyksiä muihin järjestelmiin.
 
