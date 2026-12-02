@@ -15,7 +15,7 @@ export function MessageDraft({ text }: { text: string }) {
   return (
     <div className="message">
       <label>Viestiluonnos asiakkaalle</label>
-      <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={7} />
+      <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={9} />
       <button onClick={copy}>{copied ? "Kopioitu" : "Kopioi viesti"}</button>
     </div>
   );

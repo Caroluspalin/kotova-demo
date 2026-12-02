@@ -13,6 +13,10 @@ export const POINTS_VISITED_BEFORE = 3;
 export const POINTS_SAME_AREA = 2;
 export const POINTS_HAS_KEY = 2;
 
+// Avaimen nouto toimistolta: kiertotie edellisestä kohteesta toimiston kautta asiakkaalle.
+// Jos päivällä ei ole aiempaa käyntiä, oletetaan että avain ehditään hakea ennen päivän alkua.
+export const KEY_PICKUP_MIN = 45;
+
 export interface Suggestion {
   cleaner: Cleaner;
   score: number;
@@ -20,6 +24,8 @@ export interface Suggestion {
   reasons: string[];
   /** true = kotiin tarvitaan avain, eikä sijaisella ole sitä. */
   needsKey: boolean;
+  /** Montako minuuttia sijainen myöhästyy avaimen noudon takia (0 = ehtii ajoissa). */
+  lateByMin: number;
 }
 
 export interface Rejection {
@@ -132,17 +138,24 @@ export function suggestSubstitutes(
     }
 
     let needsKey = false;
+    let lateByMin = 0;
     if (client.keyRequired) {
       if (client.keyHolderIds.includes(cleaner.id)) {
         score += POINTS_HAS_KEY;
         reasons.push(`Avain valmiina (+${POINTS_HAS_KEY})`);
       } else {
         needsKey = true;
-        reasons.push("Ei avainta: pitää noutaa");
+        // Ehtiikö hakea avaimen edellisen käynnin ja tämän välissä?
+        const gap = previous ? start - endOf(previous) : Infinity;
+        lateByMin = Math.max(0, KEY_PICKUP_MIN - gap);
+        reasons.push("Ei avainta: nouda avain toimistolta");
+        if (lateByMin > 0) {
+          reasons.push(`Aika ei riitä avaimen noutoon: myöhästyy n. ${lateByMin} min`);
+        }
       }
     }
 
-    suggestions.push({ cleaner, score, reasons, needsKey });
+    suggestions.push({ cleaner, score, reasons, needsKey, lateByMin });
   }
 
   // Suurin pistemäärä ensin; tasapelissä aakkosjärjestys, jotta järjestys on aina sama.

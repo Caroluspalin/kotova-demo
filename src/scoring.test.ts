@@ -58,6 +58,40 @@ describe("suggestSubstitutes, Aino sairaana", () => {
   });
 });
 
+describe("avaimen nouto", () => {
+  it("10:00 Lindqvist: Saralla on 30 min väliä, nouto vie 45 min, joten hän myöhästyy 15 min", () => {
+    const sara = ainoSick("v02").suggestions[0];
+    expect(sara.needsKey).toBe(true);
+    expect(sara.lateByMin).toBe(15);
+    expect(sara.reasons).toContain("Aika ei riitä avaimen noutoon: myöhästyy n. 15 min");
+  });
+
+  it("08:00 Mäkelä: Leenalla ei ole aiempaa käyntiä, joten hän ehtii hakea avaimen ajoissa", () => {
+    const leena = ainoSick("v01").suggestions.find((s) => s.cleaner.name === "Leena Heino")!;
+    expect(leena.needsKey).toBe(true);
+    expect(leena.lateByMin).toBe(0);
+  });
+
+  it("avaimen haltijalla ei ole avaintehtävää", () => {
+    const mikko = ainoSick("v01").suggestions[0];
+    expect(mikko.needsKey).toBe(false);
+    expect(mikko.lateByMin).toBe(0);
+  });
+});
+
+describe("valinnat vaikuttavat seuraaviin ehdotuksiin", () => {
+  it("kun Leena on valittu 08:00-käynnille, häntä ei tarjota päällekkäiselle käynnille", () => {
+    // Siirretään Ainon 08:00-käynti Leenalle ja tehdään kuvitteellinen päällekkäinen käynti.
+    const assigned: DayData = {
+      ...dayData,
+      visits: dayData.visits.map((v) => (v.id === "v01" ? { ...v, cleanerId: "c5" } : v)),
+    };
+    const overlapping: Visit = { id: "extra", clientId: "k14", cleanerId: "c1", start: "08:30", durationMin: 60 };
+    const { rejected } = suggestSubstitutes(overlapping, assigned, ["c1"]);
+    expect(rejected.find((r) => r.cleaner.name === "Leena Heino")?.reason).toContain("Varattu 08:00–09:30");
+  });
+});
+
 describe("siirtymäaika", () => {
   // Pieni oma testidata: Ville on Vuosaaressa klo 10 asti, ja käynti Kalliossa alkaa 10:15.
   const small: DayData = {

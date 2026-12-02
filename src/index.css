@@ -57,3 +57,6 @@ summary { cursor: pointer; color: var(--muted); }
 .message { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .message label { font-size: 13px; color: var(--muted); }
 .message textarea { width: 100%; font: inherit; padding: 8px; border: 1px solid var(--border); border-radius: 6px; }
+.task { background: #e0f2fe; color: #075985; padding: 8px 12px; border-radius: 6px; }
+.warning > div { margin-top: 8px; }
+.reasons li.alert { color: var(--warning-text); font-weight: 600; }
